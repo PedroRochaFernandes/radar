@@ -1,0 +1,6 @@
+/* Respeita quem pediu menos movimento no sistema. Fica por último para vencer as animações. */
+@media (prefers-reduced-motion: reduce) {
+  .wl-sweep, .sweep, .pin .pulse, .wl-pulse, .float, .spinner, .bubble.typing i { animation: none; }
+  .view.in, .view.out, .burst, .bubble { animation: none; }
+  .sheet, .push, .toast { transition: none; }
+}

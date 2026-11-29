@@ -1,0 +1,15 @@
+{
+  "name": "radar",
+  "version": "0.3.0",
+  "private": true,
+  "description": "RADAR: o radar de rolês de São Paulo. Protótipo navegável do app de quem sai e do painel para estabelecimentos.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

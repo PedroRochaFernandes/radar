@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" fill="none" stroke="#c8f53a" stroke-width="4.5">
+  <title>RADAR</title>
+  <path d="M13.6 52.4 A26 26 0 1 1 50.4 52.4"/>
+  <path d="M24 57 L32 68 L40 57"/>
+  <path d="M24.9 26.9 A10 10 0 0 0 24.9 41.1"/>
+  <path d="M39.1 26.9 A10 10 0 0 1 39.1 41.1"/>
+  <path d="M20 22 A17 17 0 0 0 20 46"/>
+  <path d="M44 22 A17 17 0 0 1 44 46"/>
+  <circle cx="32" cy="34" r="4" fill="#c8f53a" stroke="none"/>
+  <circle cx="32" cy="19" r="4" fill="#c8f53a" stroke="none"/>
+</svg>
