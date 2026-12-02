@@ -1,8 +1,8 @@
 /**
  * Checagem rápida sem dependências:
- * 1. todo .js/.mjs do projeto passa no parser do Node;
+ * 1. todo .js/.mjs passa no parser do Node;
  * 2. todo import relativo aponta para um arquivo que existe;
- * 3. todo arquivo referenciado no index.html existe.
+ * 3. todo arquivo local referenciado no web/index.html e no service worker existe.
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -14,7 +14,7 @@ const problems = [];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
-    if (name === 'node_modules' || name.startsWith('.')) return [];
+    if (['node_modules', 'data'].includes(name) || name.startsWith('.')) return [];
     const full = join(dir, name);
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
@@ -29,18 +29,23 @@ for (const file of scripts) {
   }
   const code = readFileSync(file, 'utf8');
   for (const m of code.matchAll(/(?:import|export)\s[^'"]*?from\s+['"](\.[^'"]+)['"]/g)) {
-    const target = resolve(dirname(file), m[1]);
-    if (!existsSync(target)) problems.push(`${relative(root, file)}: import não encontrado ${m[1]}`);
+    if (!existsSync(resolve(dirname(file), m[1]))) problems.push(`${relative(root, file)}: import não encontrado ${m[1]}`);
   }
 }
 
-const html = readFileSync(join(root, 'index.html'), 'utf8');
-for (const m of html.matchAll(/(?:src|href)="(?!https?:|#)([^"]+)"/g)) {
-  if (!existsSync(join(root, m[1]))) problems.push(`index.html: arquivo não encontrado ${m[1]}`);
+/** Caminho absoluto do site → arquivo no disco (/shared vem da pasta shared, o resto de web). */
+const onDisk = (p) => (p.startsWith('/shared/') ? join(root, p) : join(root, 'web', p));
+const html = readFileSync(join(root, 'web', 'index.html'), 'utf8');
+for (const m of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
+  if (m[1] !== '/' && !existsSync(onDisk(m[1]))) problems.push(`web/index.html: arquivo não encontrado ${m[1]}`);
+}
+const sw = readFileSync(join(root, 'web', 'sw.js'), 'utf8');
+for (const m of sw.matchAll(/'(\/[a-z0-9/._-]+\.[a-z]+)'/gi)) {
+  if (!existsSync(onDisk(m[1]))) problems.push(`web/sw.js: arquivo do cache não encontrado ${m[1]}`);
 }
 
 if (problems.length) {
   console.error(problems.join('\n\n'));
   process.exit(1);
 }
-console.log(`OK: ${scripts.length} scripts e o index.html conferidos.`);
+console.log(`OK: ${scripts.length} scripts, web/index.html e o service worker conferidos.`);

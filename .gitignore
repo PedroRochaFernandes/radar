@@ -8,3 +8,7 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+data/
+*.db
+*.db-wal
+*.db-shm

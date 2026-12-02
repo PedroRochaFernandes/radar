@@ -1,15 +1,18 @@
 {
   "name": "radar",
-  "version": "0.3.0",
+  "version": "1.0.0-mvp",
   "private": true,
-  "description": "RADAR: o radar de rolês de São Paulo. Protótipo navegável do app de quem sai e do painel para estabelecimentos.",
+  "description": "RADAR: o radar de rolês de São Paulo. App web instalável, painel para estabelecimentos e API com banco de dados.",
   "type": "module",
   "scripts": {
-    "start": "node scripts/serve.mjs",
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server --watch-path=shared server/index.js",
     "test": "node --test \"tests/*.test.js\"",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "reset": "node scripts/reset.mjs",
+    "backup": "node scripts/backup.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "name": "RADAR · rolês de São Paulo",
+  "short_name": "RADAR",
+  "description": "Onde ir, o que está rolando agora e avisos na hora certa.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    { "src": "/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Explorar o mapa", "url": "/#/explorar" },
+    { "name": "Minhas reservas", "url": "/#/reservas" }
+  ]
+}

@@ -1,119 +1,118 @@
-<p align="center"><img src="assets/logo.svg" width="72" alt="RADAR"></p>
+<p align="center"><img src="web/icons/logo.svg" width="72" alt="RADAR"></p>
 
 <h1 align="center">RADAR</h1>
 
-<p align="center">O radar de rolês de São Paulo: onde ir, o que está rolando agora e avisos na hora certa.<br>Do outro lado, um painel para bares, casas e restaurantes se promoverem.</p>
+<p align="center">O radar de rolês de São Paulo: onde ir, o que está rolando agora e avisos na hora certa.<br>Do outro lado, um painel para bares, casas e restaurantes encherem a casa.</p>
 
 ---
 
-**Status:** protótipo navegável, v0.3. Roda no navegador, sem backend. Todos os lugares, pessoas, avaliações e valores são fictícios. Nenhum pagamento acontece.
+**Status:** MVP funcional (1.0.0-mvp). App web instalável no celular, painel para estabelecimentos e API com banco de dados, contas e tempo real. Pagamento roda em modo simulado até um provedor ser contratado (veja [docs/lancamento.md](docs/lancamento.md)).
 
-## O que o protótipo mostra
+## O que funciona
 
-A tela tem dois celulares lado a lado, e o que um faz aparece no outro.
+**Para quem sai**
 
-**App de quem sai**
+- Conta com e-mail e senha, interesses (vibes, bairros, orçamento) e cupom de boas-vindas.
+- Recuperação de senha por e-mail, troca de nome e senha, e exclusão da conta (com cancelamento e reembolso das reservas futuras).
+- Home com "% com você", destaque do que está rolando, promoções relâmpago e coleções.
+- Mapa real de São Paulo (OpenStreetMap), com localização do aparelho, busca sem acento e filtros.
+- Reserva de lista, ingresso, mesa ou camarote, com cupom, taxa de serviço e pagamento por Pix ou cartão.
+- Vagas limitadas por forma de entrar: "Últimas 3 vagas", "Esgotado", e a vaga volta quando um Pix expira.
+- Ingresso com QR code de verdade, "Salvar na agenda" (.ics), cancelamento com reembolso até 2h antes e avaliação depois da visita.
+- Conversa com a casa e avisos em tempo real, inclusive avisos do sistema com o app em segundo plano.
+- Pontos, níveis e cartão fidelidade calculados a partir das entradas registradas.
 
-- Cadastro pelo celular com código SMS simulado (código de teste: `4815`), entrada como visitante e escolha de interesses: vibes, bairros, orçamento e dias.
-- Home personalizada com "% com você", destaque do que está rolando, promoções relâmpago com contagem regressiva, coleções e "Seus lugares agora", que mostra a lotação informada pela casa.
-- Explorar com mapa ilustrativo, lista por dia, busca sem acento e filtros de vibe, preço, distância e comodidades.
-- Página do rolê com avaliações, amigos que vão, cupom, cartão fidelidade e perguntas rápidas para a casa.
-- Reserva de lista, ingresso, mesa ou camarote, com cupom, taxa de serviço e pagamento por Pix (QR e copia e cola de exemplo) ou cartão de exemplo. No fim sai um ingresso com QR.
-- Conversas com as casas, alertas com limite diário e horário de silêncio, perfil com pontos e níveis.
+**Para o estabelecimento**
 
-**Painel do estabelecimento (Terraço Alto)**
-
-- Lotação ao vivo, indicadores do dia, gráfico de visualizações e resposta a avaliações.
-- Reservas para confirmar ou recusar e registro de entrada pelo QR.
-- Conversas com os clientes, com respostas prontas e envio de cupom.
-- Promoções pagas com créditos: destaque no mapa, aviso para seguidores e relâmpago.
-- Agenda para publicar eventos, que aparecem na hora para quem sai.
+- Cadastro da casa com o pino no mapa.
+- Agenda de eventos com formas de entrar (lista, ingresso, mesa e camarote) e lotação de cada uma.
+- Edição do evento: nome, descrição, vibe, etiquetas, preço, lotação e horário (o horário trava quando já há reservas).
+- Reservas para confirmar ou recusar, com reembolso automático.
+- Entrada pelo QR, lido pela câmera do celular (BarcodeDetector) ou pelo código digitado.
+- Conversas com clientes, com envio de cupom.
+- Lotação ao vivo, indicadores do dia e visualizações dos últimos 7 dias.
+- Compra de créditos por Pix (pacotes de R$ 50, 100 e 200) e promoções pagas com eles (destaque, aviso para seguidores, relâmpago), respeitando o limite de avisos de cada pessoa.
+- Resposta pública a avaliações.
 
 ## Como rodar
 
-Precisa de [Node.js](https://nodejs.org) 22 ou mais novo. Não há dependências para instalar.
+Precisa do [Node.js](https://nodejs.org) 22.13 ou mais novo. Não há dependências para instalar: o servidor usa só o que vem no Node, inclusive o SQLite (`node:sqlite`).
 
 ```bash
-npm start        # abre um servidor em http://localhost:5173
-npm test         # 39 testes de regras de negócio e de telas
-npm run check    # sintaxe, imports e arquivos do index.html
+npm start        # http://localhost:5173
+npm test         # testes de regras, API e telas
+npm run check    # sintaxe, imports e arquivos do app
+npm run reset    # apaga o banco local; o próximo start recria a demonstração
+npm run backup   # cópia do banco em data/backups/ (mantém as 14 mais novas)
 ```
 
-O `index.html` usa módulos ES, então precisa ser servido por HTTP. Abrir o arquivo direto do disco não funciona.
+Na primeira vez, o banco é criado em `data/radar.db` com dados de demonstração relativos ao horário atual: sempre há rolê hoje e nos próximos dias.
 
-Em telas com menos de 1260 px de largura aparece um celular por vez, com um botão para trocar entre "Quem sai" e "Comércio".
+| Conta de teste | Senha | Papel |
+| --- | --- | --- |
+| `ana@radar.demo` | `radar-demo` | quem sai |
+| `terraco@radar.demo` | `radar-demo` | Terraço Alto (as outras casas usam `<chave>@radar.demo`, ex.: `lilas@radar.demo`) |
 
-## Roteiro de demonstração
+Para testar cliente e casa ao mesmo tempo, abra uma janela anônima: cada janela guarda uma sessão.
 
-1. Crie a conta e escolha 3 vibes. A Home muda com elas.
-2. Abra o **Rooftop House Session** e reserve um camarote, pagando com Pix.
-3. No painel da casa, confirme a reserva e depois registre a entrada.
-4. Pergunte "Tem mesa para 4?" e responda pelo painel, mandando um cupom.
-5. Compre uma promoção relâmpago e veja o aviso chegar no outro celular.
+Para abrir no celular na mesma rede Wi-Fi, use `HOST=0.0.0.0 npm start` e acesse o IP do computador. Câmera, localização e instalação exigem HTTPS fora do `localhost`.
 
-Os atalhos ao lado dos celulares levam direto a cada parte. "Recomeçar" volta tudo ao estado inicial.
+### Variáveis de ambiente
 
-## Organização do código
+| Variável | Padrão | Para quê |
+| --- | --- | --- |
+| `PORT` | `5173` | Porta |
+| `HOST` | `127.0.0.1` | `0.0.0.0` para aceitar conexões de outros aparelhos |
+| `DB_PATH` | `data/radar.db` | Arquivo do banco |
+| `RADAR_SEED` | (liga) | `0` para não criar dados de demonstração num banco vazio |
+| `PAYMENT_PROVIDER` | `simulado` | Provedor de pagamento |
+| `COOKIE_SECURE` | (desliga) | `1` atrás de HTTPS |
+| `NODE_ENV` | | `production` liga os avisos de configuração insegura na subida |
+| `PUBLIC_URL` | `http://localhost:PORT` | Endereço público, usado nos links dos e-mails |
+| `MAILER` | `console` | Envio de e-mail. `console` só escreve no log e, fora de produção, mostra o link de nova senha na própria tela |
+| `TRUST_PROXY` | (desliga) | `1` atrás de um proxy (Render, Fly, Nginx) para usar o IP real no limite de tentativas |
+| `LOG_REQUESTS` | (liga) | `0` para não registrar cada chamada da API no log |
+
+## Organização
 
 ```
-index.html            página da demo (moldura dos dois celulares)
-assets/               logo
-src/
-  core/               tempo simulado e formatação (sem DOM)
-  data/               catálogo fictício e o banco em memória
-  domain/             regras de negócio puras: eventos, reservas, conversas, números do produto
-  state.js            estado da demo: banco, relógio e navegação dos dois celulares
-  ui/                 ícones, peças visuais e telas (funções que devolvem HTML)
-  app/                DOM, fluxos entre os celulares e ações de cada botão
-  styles/             CSS por área
-  main.js             liga os eventos do navegador às ações
-tests/                testes com o runner nativo do Node
-scripts/              servidor local e checagem
-docs/                 escopo do produto e arquitetura
+server/      API HTTP (routes.js), serviços por área (services/), banco SQLite, sessões, tempo real (SSE), pagamentos, e-mail e configuração
+shared/      regras puras usadas pelo servidor e pelo app: tempo em SP, filtros, orçamento da reserva, catálogo
+web/         app instalável (PWA): telas (views/), motor do app (app/), mapa, service worker, estilos
+tests/       37 testes: regras, API (servidor real com banco em memória) e todas as telas
+scripts/     checagem, reset e backup do banco
+docs/        escopo do produto, arquitetura e roteiro de lançamento
 ```
 
-Os detalhes estão em [docs/arquitetura.md](docs/arquitetura.md).
+Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Regras de negócio
-
-As regras ficam em `src/domain` e são cobertas por testes.
 
 | Regra | Valor |
 | --- | --- |
 | Taxa de serviço sobre o valor pago antecipado | 8% |
-| Cupom | desconta antes da taxa e vale só no lugar indicado (ou em qualquer um, se for do RADAR) |
-| Mesa e camarote | cobram um sinal do grupo e ficam pendentes até a casa confirmar |
-| Cancelamento | grátis até 2h antes; não é possível depois da entrada |
-| Pontos | +30 por reserva, +50 por entrada, +20 por avaliação |
-| Cartão fidelidade | drink por conta da casa na 5ª entrada |
-| Avisos | até 3 por dia por pessoa; destaques pagos sempre marcados |
-| Promoção relâmpago | dura 2 horas |
-| QR do Pix | expira em 10 minutos |
-
-Os valores são calculados em centavos para não acumular erro de arredondamento.
+| Cupom | desconta antes da taxa; vale só na casa indicada (ou em qualquer uma, se for do RADAR) |
+| Mesa e camarote | sinal do grupo; ficam pendentes até a casa confirmar; recusa devolve o valor |
+| Pix | expira em 10 minutos; a reserva expira junto e o cupom volta |
+| Cancelamento pelo app | até 2h antes da chegada, com reembolso |
+| Entrada pelo QR | abre 2h antes do início do evento |
+| Pontos | +30 na confirmação, +50 na entrada, +20 por avaliação |
+| Avaliação | só depois de a casa registrar a entrada; uma por visita |
+| Avisos de marketing | até 3 por dia, sem som entre 1h e 10h; patrocinados no máximo 1 por dia |
+| Promoção relâmpago | 2 horas |
+| Casa nova | ganha R$ 50 em créditos para promover |
+| Créditos | pacotes de R$ 50, R$ 100 e R$ 200 por Pix; não expiram |
+| Link de nova senha | vale 30 minutos e uma vez só; usar encerra as outras sessões |
+| Lotação | mesa e camarote contam reservas; lista e ingresso contam pessoas; não pode ficar abaixo do que já foi reservado |
 
 ## Documentos
 
-- [Escopo do produto](docs/escopo.md): visão, públicos, funcionalidades, modelo de negócio, MVP, roadmap, métricas e riscos.
-- [Arquitetura do protótipo](docs/arquitetura.md): camadas, fluxo de uma ação e como adicionar telas.
-- [Histórico de versões](CHANGELOG.md).
+- [Escopo do produto](docs/escopo.md)
+- [Arquitetura](docs/arquitetura.md)
+- [Roteiro de lançamento](docs/lancamento.md): o que falta para cobrar de verdade e abrir ao público.
+- [Histórico de versões](CHANGELOG.md)
 
-## Publicar o protótipo como site
-
-O repositório é privado. No plano gratuito do GitHub, o GitHub Pages só publica repositórios públicos. Para ter um link do protótipo:
-
-- deixe o repositório público e ative Pages em *Settings → Pages*, com a branch `main` e a pasta `/ (root)`; ou
-- use um plano pago do GitHub; ou
-- rode localmente com `npm start`.
-
-## Próximos passos
-
-- Validar preços e funcionalidades com 20 a 30 estabelecimentos dos bairros piloto.
-- Backend real: API, PostgreSQL com PostGIS para busca por distância e notificações via Firebase Cloud Messaging.
-- App nativo (React Native ou Flutter) e painel web.
-- Pagamentos reais com um provedor que suporte Pix e cartão.
-- Política de privacidade e consentimentos de localização e avisos, conforme a LGPD.
-- Checar se a marca RADAR está disponível no INPI e nas lojas de apps.
+O protótipo navegável anterior está na tag `v0.3.0`.
 
 ---
 
